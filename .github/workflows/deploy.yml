@@ -1,4 +1,4 @@
-name: Deploy Real-time Service
+name: Deploy HR Real-time (Production)
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Deploy to Server
+      - name: Deploy to Server via SSH
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -19,14 +19,15 @@ jobs:
           password: ${{ secrets.SERVER_PASSWORD }}
           port: 2222
           script: |
-            cd ~/hr-realtime || git clone git@github.com:FathiMostafaA/realtime.git ~/hr-realtime
+            # Pull latest changes from main
+            if [ ! -d ~/hr-realtime ]; then
+              git clone -b main https://github.com/${{ github.repository }}.git ~/hr-realtime
+            fi
+            
             cd ~/hr-realtime
+            git fetch origin
+            git checkout main
             git pull origin main
             
-            # Setup environment variables if needed
-            # For simplicity, we assume secrets are passed or exists in .env
-            
-            docker-compose up -d --build realtime-prod
-            
-            # Staging deployment (could be on another branch, but for now we deploy both)
-            docker-compose up -d --build realtime-stage
+            # Restart production container
+            docker compose up -d --build hr-realtime
