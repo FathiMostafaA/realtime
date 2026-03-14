@@ -9,10 +9,10 @@ const jwt = require('jsonwebtoken');
 const app = express();
 const server = http.createServer(app);
 
-const PORT = process.env.PORT || 4000;
-const JWT_SECRET = process.env.JWT_SECRET || 'YourSuperSecretKeyForJwtAuthenticationWhichShouldBeLongEnough!!';
-const SHARED_API_SECRET = process.env.SHARED_API_SECRET || 'NodeNetSharedSecret2026';
-const SOCKET_PATH = process.env.SOCKET_PATH || '/socket.io';
+const PORT = process.env.PORT;
+const JWT_SECRET = process.env.JWT_SECRET;
+const SHARED_API_SECRET = process.env.SHARED_API_SECRET;
+const SOCKET_PATH = process.env.SOCKET_PATH;
 
 app.use(cors());
 app.use(express.json());
