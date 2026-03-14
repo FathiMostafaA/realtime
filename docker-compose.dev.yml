@@ -1,0 +1,30 @@
+# Dev/Staging – نفس دومين الفرونت (staging.eventra.site) عبر /socket.io
+# تشغيل: docker compose -f docker-compose.dev.yml up -d
+# البورت: 4001
+version: '3.8'
+
+services:
+  hr-realtime:
+    build: .
+    container_name: hr_realtime_dev
+    ports:
+      - "4001:4000"
+    environment:
+      - PORT=4000
+      - SOCKET_PATH=/socket.io
+      - JWT_SECRET=${JWT_SECRET:-YourSuperSecretKeyForJWTTokenGenerationChangeThisInProduction}
+      - SHARED_API_SECRET=${SHARED_API_SECRET:-NodeNetSharedSecret2026}
+    restart: unless-stopped
+    networks:
+      - hr_dev_network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  hr_dev_network:
+    external: true
+    name: hr_dev_network
