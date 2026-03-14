@@ -97,3 +97,4 @@ docker compose -f docker-compose.dev.yml up -d
 4. في hr-front: `VITE_REALTIME_URL` = نفس أصل الفرونت (`https://staging.eventra.site` أو `https://eventra.site`).
 5. التحقق: نشر منشور، طلب إجازة، والتأكد من الإشعارات وتحديث التقويم فوري.
 # hr-realtime
+# realtime
