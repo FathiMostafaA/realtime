@@ -30,4 +30,7 @@ jobs:
             git pull origin dev
             
             # Restart staging container (handled by docker-compose.dev.yml)
+            # Pass secrets through .env
+            echo "JWT_SECRET=${{ secrets.JWT_SECRET_KEY }}" > .env
+            echo "SHARED_API_SECRET=${{ secrets.REALTIME_SHARED_SECRET }}" >> .env
             docker compose -f docker-compose.dev.yml up -d --build

@@ -30,4 +30,7 @@ jobs:
             git pull origin main
             
             # Restart production container
+            # Pass secrets through .env
+            echo "JWT_SECRET=${{ secrets.JWT_SECRET_KEY }}" > .env
+            echo "SHARED_API_SECRET=${{ secrets.REALTIME_SHARED_SECRET }}" >> .env
             docker compose up -d --build hr-realtime
